@@ -1,9 +1,4 @@
--- 1. Барлық кестелерді тазалап, ID санағыштарын 1-ден бастау (қате шықпауы үшін)
-TRUNCATE TABLE 
-    complaints, payments, invoices, subscriber_packages, service_packages, 
-    internet_usage, sms_usage, calls, tariff_history, subscriptions, 
-    sim_cards, subscribers, tariffs, employees, branches 
-RESTART IDENTITY CASCADE;
+
 
 -- 2. Филиалдарды енгізу
 INSERT INTO branches (branch_name, city, address, phone) VALUES
