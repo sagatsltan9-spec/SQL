@@ -1,0 +1,4 @@
+"payment_id","subscriber_id","amount","payment_method","payment_date"
+1,2,3490.00,"Kaspi QR","2026-12-07 16:04:11.040366"
+2,3,1990.00,"Mobile Balance","2026-12-07 16:04:11.040366"
+3,5,1990.00,"Kaspi QR","2026-12-07 16:04:11.040366"

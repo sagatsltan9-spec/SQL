@@ -1,0 +1,4 @@
+"invoice_id","subscriber_id","billing_month","total_amount","status"
+1,1,"2026-11",6980.00,"Unpaid"
+4,4,"2026-11",11980.00,"Unpaid"
+6,8,"2026-11",8990.00,"Unpaid"
