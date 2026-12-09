@@ -1,26 +1,24 @@
-
-
--- 2. Филиалдарды енгізу
+-- 1. Филиалдарды енгізу
 INSERT INTO branches (branch_name, city, address, phone) VALUES
 ('Алматы Орталық Филиалы', 'Алматы', 'Абай даңғылы, 15', '+77271234567'),
 ('Астана Орталық Филиалы', 'Астана', 'Тәуелсіздік көшесі, 22', '+77172345678'),
 ('Шымкент Филиалы', 'Шымкент', 'Тәуке хан даңғылы, 45', '+77252456789');
 
--- 3. Қызметкерлерді енгізу
+-- 2. Қызметкерлерді енгізу
 INSERT INTO employees (branch_id, first_name, last_name, position, hire_date, salary) VALUES
 (1, 'Айдос', 'Қасымов', 'Менеджер', '2023-03-15', 250000.00),
 (1, 'Динара', 'Смағұлова', 'Оператор', '2024-01-10', 180000.00),
 (2, 'Мұрат', 'Әлменов', 'Техникалық маман', '2022-11-20', 300000.00),
 (3, 'Арайлым', 'Нұрланқызы', 'Менеджер', '2023-07-01', 220000.00);
 
--- 4. Тарифтерді енгізу
+-- 3. Тарифтерді енгізу
 INSERT INTO tariffs (tariff_name, monthly_fee, internet_gb, minutes_cnt, sms_cnt, is_active) VALUES
 ('Бастапқы (Start)', 1990.00, 10, 100, 50, TRUE),
 ('Орташа (Optima)', 3490.00, 30, 250, 100, TRUE),
 ('Шексіз (Super Unlimited)', 5990.00, 100, 500, 200, TRUE),
 ('VIP Бизнес', 8990.00, 200, 1000, 500, TRUE);
 
--- 5. Барлық абоненттерді енгізу (Beeline, Tele2, Altel, Kcell кодтарымен және әртүрлі күндермен)
+-- 4. Барлық абоненттерді енгізу (Beeline, Tele2, Altel, Kcell кодтарымен және әртүрлі күндермен)
 INSERT INTO subscribers (first_name, last_name, iin, phone_number, email, address, registration_date) VALUES
 ('Азамат', 'Қайратұлы', '080526500123', '+77011234567', 'azamat@gmail.com', 'Алматы қ., Төле би көш. 100', '2026-01-12'),
 ('Мағзұм', 'Алмасбек', '081112500456', '+77022345678', 'magzum@gmail.com', 'Алматы қ., Достық д. 45', '2026-01-25'),
@@ -49,7 +47,7 @@ INSERT INTO subscribers (first_name, last_name, iin, phone_number, email, addres
 ('Нұрхан', 'Ұзақбайұлы', '082121500021', '+77751112233', 'uzakbayuly@mail.ru', 'Қызылорда қ., Әйтеке би көш. 5', '2026-11-18'),
 ('Мерей', 'Әлімбай', '082222500022', '+77072223344', 'alimbay@gmail.com', 'Алматы қ., Райымбек д. 200', '2026-12-01');
 
--- 6. Барлық 26 абонентке SIM-карта тіркеу
+-- 5. Барлық 26 абонентке SIM-карта тіркеу
 INSERT INTO sim_cards (subscriber_id, iccid, phone_number, status, activation_date)
 SELECT 
     subscriber_id, 
@@ -59,7 +57,7 @@ SELECT
     registration_date 
 FROM subscribers;
 
--- 7. Барлық 26 абонентке тарифтер тағайындау (Есеп 3 бос шықпауы үшін!)
+-- 6. Барлық 26 абонентке тарифтер тағайындау (Есеп 3 бос шықпауы үшін!)
 INSERT INTO subscriptions (subscriber_id, tariff_id, start_date, status)
 SELECT 
     subscriber_id, 
@@ -68,7 +66,7 @@ SELECT
     'Active' 
 FROM subscribers;
 
--- 8. Қоңырауларды енгізу
+-- 7. Қоңырауларды енгізу
 INSERT INTO calls (subscriber_id, duration_seconds, call_type) VALUES
 (1, 145, 'Local'),
 (1, 320, 'Intercity'),
@@ -79,14 +77,14 @@ INSERT INTO calls (subscriber_id, duration_seconds, call_type) VALUES
 (8, 640, 'Intercity'),
 (12, 95, 'Local');
 
--- 9. SMS қолданысын енгізу
+-- 8. SMS қолданысын енгізу
 INSERT INTO sms_usage (subscriber_id, recipient_number) VALUES
 (1, '+77079876543'),
 (2, '+77019876543'),
 (3, '+77021112233'),
 (6, '+77771234567');
 
--- 10. Интернет трафикті енгізу
+-- 9. Интернет трафикті енгізу
 INSERT INTO internet_usage (subscriber_id, megabytes_used) VALUES
 (1, 4500.50),
 (1, 2300.00),
@@ -97,19 +95,19 @@ INSERT INTO internet_usage (subscriber_id, megabytes_used) VALUES
 (11, 12300.50),
 (16, 3200.00);
 
--- 11. Қосымша қызмет пакеттері
+-- 10. Қосымша қызмет пакеттері
 INSERT INTO service_packages (package_name, price, description) VALUES
 ('+10 GB Internet', 990.00, 'Қосымша 10 гигабайт интернет трафик'),
 ('Роуминг Еуропа', 2990.00, 'Еуропа елдеріндегі байланыс пакеті'),
 ('Шексіз YouTube', 790.00, 'YouTube видеолары үшін трафик кетпейді');
 
--- 12. Абоненттердің қосымша пакеттері
+-- 11. Абоненттердің қосымша пакеттері
 INSERT INTO subscriber_packages (subscriber_id, package_id, purchase_date) VALUES
 (1, 1, '2026-11-01'),
 (4, 2, '2026-11-05'),
 (7, 3, '2026-11-12');
 
--- 13. Айлық шоттар
+-- 12. Айлық шоттар
 INSERT INTO invoices (subscriber_id, billing_month, total_amount, due_date, status) VALUES
 (1, '2026-11', 6980.00, '2026-12-05', 'Unpaid'),
 (2, '2026-11', 3490.00, '2026-12-05', 'Paid'),
@@ -118,13 +116,13 @@ INSERT INTO invoices (subscriber_id, billing_month, total_amount, due_date, stat
 (5, '2026-11', 1990.00, '2026-12-05', 'Paid'),
 (8, '2026-11', 8990.00, '2026-12-05', 'Unpaid');
 
--- 14. Төлемдер
+-- 13. Төлемдер
 INSERT INTO payments (subscriber_id, invoice_id, amount, payment_method) VALUES
 (2, 2, 3490.00, 'Kaspi QR'),
 (3, 3, 1990.00, 'Mobile Balance'),
 (5, 5, 1990.00, 'Kaspi QR');
 
--- 15. Шағымдар
+-- 14. Шағымдар
 INSERT INTO complaints (subscriber_id, employee_id, complaint_text, status) VALUES
 (1, 2, 'Интернет жылдамдығы кешкі уақытта баяулайды.', 'In Progress'),
 (3, 1, 'Баланстан ақша негізсіз шегерілді.', 'Closed'),
